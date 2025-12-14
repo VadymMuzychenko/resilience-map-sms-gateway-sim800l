@@ -1,0 +1,26 @@
+services:
+#  rabbitmq:
+#    image: rabbitmq:4.1-management
+#    container_name: rabbitmq
+#    hostname: my-rabbit
+#    ports:
+#      - "5672:5672"
+#      - "15672:15672"
+#    environment:
+#      RABBITMQ_DEFAULT_USER: user
+#      RABBITMQ_DEFAULT_PASS: password
+
+  # WARNING: This container runs the adapter in MOCK (Test) Mode and ignores host USB devices
+  resilience-map-sms-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    stdin_open: true
+    tty: true
+    ports:
+      - "8081:8080"
+#    depends_on:
+#      - rabbitmq
+    environment:
+      - DEV_MODE=true
+      - AMQP_URL=amqp://user:password@host.docker.internal:5672/%2F
